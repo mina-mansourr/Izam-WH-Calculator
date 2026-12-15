@@ -154,7 +154,6 @@ summary{cursor:pointer;font-weight:800;font-size:22px;min-height:44px}
   <label><span data-t="sMaxIn"></span><input type="time" id="s_maxIn"></label>
   <label><span data-t="sMinOut"></span><input type="time" id="s_minOut"></label>
   <label><span data-t="sDup"></span><input type="number" id="s_dup" min="0"></label>
-  <label><span data-t="sCarry"></span><input type="number" id="s_carry"></label>
   <div><span style="font-size:14px;color:var(--mute)" data-t="sWk"></span><div class="days" id="s_wk"></div></div>
 </div>
 <button class="ghost" id="reset" style="margin-top:14px" data-t="reset"></button>
@@ -392,7 +391,7 @@ $('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writ
 $('#reset').addEventListener('click',()=>{compute().rows.forEach(r=>delete OV[r.k]);LS.set('wh_overrides',OV);render()});
 $('#lang').addEventListener('click',()=>{lang=lang==='ar'?'en':'ar';L=I[lang];LS.set('wh_lang',lang);staticText();load()});
 
-const F=['start','req','minIn','maxIn','minOut','dup','carry'];
+const F=['start','req','minIn','maxIn','minOut','dup'];S.carry=0;
 F.forEach(f=>{$('#s_'+f).value=S[f]});
 $('#settings').addEventListener('change',()=>{
   F.forEach(f=>{const v=$('#s_'+f).value;S[f]=/^(minIn|maxIn|minOut)$/.test(f)?v:(+v||0)});
