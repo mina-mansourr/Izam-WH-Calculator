@@ -138,7 +138,7 @@ td input.edited{background:var(--yel);color:var(--dk)}
 <style>
 details{margin-top:44px;background:var(--card);border:2px solid var(--edge);border-radius:14px;box-shadow:5px 5px 0 var(--edge);padding:14px 18px}
 summary{cursor:pointer;font-weight:800;font-size:22px;min-height:44px}
-.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:12px}
+.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:12px;align-items:start}
 .set label{display:grid;gap:4px;font-size:14px;color:var(--mute);font-weight:600}
 .set input{border:2px solid var(--edge);border-radius:8px;padding:8px;background:var(--card);color:var(--ink);min-height:44px}
 .days{display:flex;flex-wrap:wrap;gap:8px}
@@ -175,7 +175,7 @@ ar:{dir:'rtl',other:'English',title:'حاسبة ساعات العمل',
  upload:'إضافة ملف (بصمة أو HR)',period:'الفترة',copy:'نسخ الملخص',copied:'اتنسخ ✓',copyFail:'النسخ مش متاح',
  chartH:'الفرق اليومي عن الساعات المطلوبة',axNeg:'نقص',axPos:'زيادة',noDays:'لسه مفيش أيام مكتملة في الفترة دي.',
  tblH:'تفاصيل الأيام',tblHint:'عدّل وقت الدخول أو الخروج لو نسيت البصمة، أو غيّر نوع اليوم (إجازة، إجازة مرضية، عطلة رسمية، مأمورية، غياب). التعديلات بتتحفظ على المتصفح ده.',
- setH:'الإعدادات وقواعد الحساب',sStart:'بداية الشهر (يوم)',sReq:'ساعات العمل اليومية',sMinIn:'أول وقت يُحسب للدخول',sMaxIn:'آخر وقت دخول (بعده تأخير)',sMinOut:'أول وقت خروج مسموح',sDup:'دمج البصمات المكررة خلال (دقيقة)',sCarry:'رصيد مرحّل من الفترة السابقة (دقيقة، + أو −)',sWk:'أيام الإجازة الأسبوعية',reset:'مسح كل التعديلات اليدوية للفترة',
+ setH:'الإعدادات وقواعد الحساب',sStart:'بداية الشهر (يوم)',sReq:'ساعات العمل اليومية',sMinIn:'أول وقت يُحسب للدخول',sMaxIn:'آخر وقت دخول (بعده تأخير)',sMinOut:'أول وقت خروج مسموح',sDup:'تجاهل البصمة المكررة لو جت خلال كام دقيقة من اللي قبلها',sCarry:'رصيد الشهر اللي فات بالدقايق (اكتب − لو عليك، مثلًا −90)',sWk:'أيام الإجازة الأسبوعية',reset:'مسح كل التعديلات اليدوية للفترة',
  rules1:'الملفات: ارفع شيت جهاز البصمة (التاريخ شهر/يوم) وشيت سيستم الـ HR (التاريخ يوم/شهر) مع بعض. الصفحة بتعرف نوع كل ملف من عناوينه وبتدمج البصمات، والبصمة الموجودة في الملفين بتتحسب مرة واحدة. بصمات الـ HR من نوع self بتتعلّم "من البيت"، والسطور اللي فيها سبب رفض بتتشال.',
  rules2:'الحساب: الدخول = أول بصمة في اليوم والخروج = آخر بصمة. الساعات بتبدأ من وقت الدخول أو أول وقت مسموح أيهما أبعد. الدخول بعد آخر وقت دخول تأخير، والخروج قبل أول وقت خروج انصراف مبكر. يوم فيه بصمة واحدة = نسيان بصمة ومش بيدخل الرصيد لحد ما تكمّله. يوم عمل من غير بصمة لازم تحدد نوعه. الشغل في يوم الإجازة الأسبوعية كله وقت إضافي.',
  kFp:'بصمة',kHr:'HR',punches:'بصمة',noFiles:'مفيش ملفات · ارفع شيت البصمة أو شيت الـ HR',del:'حذف',
@@ -195,7 +195,7 @@ en:{dir:'ltr',other:'عربي',title:'Work hours calculator',
  upload:'Add file (fingerprint or HR)',period:'Period',copy:'Copy summary',copied:'Copied ✓',copyFail:'Copy unavailable',
  chartH:'Daily difference from required hours',axNeg:'Short',axPos:'Extra',noDays:'No completed days in this period yet.',
  tblH:'Day by day',tblHint:'Edit the in or out time if you missed a punch, or change the day type (leave, sick leave, public holiday, mission, absent). Edits are saved in this browser.',
- setH:'Settings and calculation rules',sStart:'Month starts on day',sReq:'Required hours per day',sMinIn:'Earliest counted check-in',sMaxIn:'Latest check-in (after = late)',sMinOut:'Earliest allowed check-out',sDup:'Merge duplicate punches within (min)',sCarry:'Carried-over balance (minutes, + or −)',sWk:'Weekly days off',reset:'Clear all manual edits for this period',
+ setH:'Settings and calculation rules',sStart:'Month starts on day',sReq:'Required hours per day',sMinIn:'Earliest counted check-in',sMaxIn:'Latest check-in (after = late)',sMinOut:'Earliest allowed check-out',sDup:'Ignore a repeat punch within this many minutes',sCarry:'Last period balance in minutes (use − if you owe, e.g. −90)',sWk:'Weekly days off',reset:'Clear all manual edits for this period',
  rules1:'Files: upload the fingerprint machine export (dates month/day) and the HR system export (dates day/month) together. Each file type is detected from its headers and punches are merged; a punch in both files counts once. HR punches with source type "self" are marked as work from home, and rows with an invalid reason are skipped.',
  rules2:'Calculation: check-in = first punch of the day, check-out = last punch. Hours count from check-in or the earliest counted time, whichever is later. Checking in after the latest check-in time is late; leaving before the earliest check-out is an early leave. A day with a single punch is a missed punch and stays out of the balance until completed. A work day with no punches needs a day type. Work on a weekly day off counts entirely as overtime.',
  kFp:'Fingerprint',kHr:'HR',punches:'punches',noFiles:'No files · upload the fingerprint or HR export',del:'Remove',
