@@ -170,11 +170,11 @@ const I={
 ar:{dir:'rtl',other:'English',title:'حاسبة ساعات العمل',
  days:['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],
  mon:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],
- types:{auto:'تلقائي',work:'يوم عمل',leave:'إجازة',holiday:'عطلة رسمية',mission:'مأمورية / يوم كامل',absent:'غياب'},
+ types:{auto:'تلقائي',work:'يوم عمل',leave:'إجازة',sick:'إجازة مرضية',holiday:'عطلة رسمية',mission:'مأمورية / يوم كامل',absent:'غياب'},
  cols:['التاريخ','اليوم','دخول','خروج','الساعات','الفرق','التراكمي','نوع اليوم','ملاحظات'],
  upload:'إضافة ملف (بصمة أو HR)',period:'الفترة',copy:'نسخ الملخص',copied:'اتنسخ ✓',copyFail:'النسخ مش متاح',
  chartH:'الفرق اليومي عن الساعات المطلوبة',axNeg:'نقص',axPos:'زيادة',noDays:'لسه مفيش أيام مكتملة في الفترة دي.',
- tblH:'تفاصيل الأيام',tblHint:'عدّل وقت الدخول أو الخروج لو نسيت البصمة، أو غيّر نوع اليوم (إجازة، عطلة رسمية، مأمورية، غياب). التعديلات بتتحفظ على المتصفح ده.',
+ tblH:'تفاصيل الأيام',tblHint:'عدّل وقت الدخول أو الخروج لو نسيت البصمة، أو غيّر نوع اليوم (إجازة، إجازة مرضية، عطلة رسمية، مأمورية، غياب). التعديلات بتتحفظ على المتصفح ده.',
  setH:'الإعدادات وقواعد الحساب',sStart:'بداية الشهر (يوم)',sReq:'ساعات العمل اليومية',sMinIn:'أول وقت يُحسب للدخول',sMaxIn:'آخر وقت دخول (بعده تأخير)',sMinOut:'أول وقت خروج مسموح',sDup:'دمج البصمات المكررة خلال (دقيقة)',sCarry:'رصيد مرحّل من الفترة السابقة (دقيقة، + أو −)',sWk:'أيام الإجازة الأسبوعية',reset:'مسح كل التعديلات اليدوية للفترة',
  rules1:'الملفات: ارفع شيت جهاز البصمة (التاريخ شهر/يوم) وشيت سيستم الـ HR (التاريخ يوم/شهر) مع بعض. الصفحة بتعرف نوع كل ملف من عناوينه وبتدمج البصمات، والبصمة الموجودة في الملفين بتتحسب مرة واحدة. بصمات الـ HR من نوع self بتتعلّم "من البيت"، والسطور اللي فيها سبب رفض بتتشال.',
  rules2:'الحساب: الدخول = أول بصمة في اليوم والخروج = آخر بصمة. الساعات بتبدأ من وقت الدخول أو أول وقت مسموح أيهما أبعد. الدخول بعد آخر وقت دخول تأخير، والخروج قبل أول وقت خروج انصراف مبكر. يوم فيه بصمة واحدة = نسيان بصمة ومش بيدخل الرصيد لحد ما تكمّله. يوم عمل من غير بصمة لازم تحدد نوعه. الشغل في يوم الإجازة الأسبوعية كله وقت إضافي.',
@@ -184,17 +184,17 @@ ar:{dir:'rtl',other:'English',title:'حاسبة ساعات العمل',
  kBal:'الرصيد التراكمي (ساعة:دقيقة)',kWorked:n=>`ساعات فعلية في ${n} يوم مكتمل`,kNeed:'الساعات المطلوبة لحد النهارده',kMiss:'أيام نسيت فيها البصمة',kUnk:'أيام عمل من غير بصمة',kLate:t=>`أيام تأخير (بعد ${t})`,kEarly:t=>`انصراف مبكر (قبل ${t})`,kPer:n=>`زيادة يومية لتعويض العجز في ${n} يوم باقي`,kNoPer:'مفيش عجز محتاج تعويض',kWfh:'أيام شغل من البيت',
  tdToday:(i,o,req,c)=>`النهارده دخلت ${i}: اخرج ${o} عشان تكمّل ${req} ساعات`+(c?`، أو ${c} لو عايز تعوّض العجز كله النهارده.`:'.'),
  tdMiss:n=>`فيه ${n} يوم ناقص بصمة ومش داخلين في الرصيد: كمّل الوقت في الجدول تحت.`,
- tdUnk:n=>`فيه ${n} يوم عمل من غير أي بصمة: لو كنت شغال من البيت ارفع شيت الـ HR، أو حدد نوع اليوم (إجازة / عطلة / مأمورية / غياب).`,
- tLeave:'إجازة',tHol:'عطلة رسمية',tMission:'مأمورية',tAbsent:'غياب',tWkWork:'شغل في يوم إجازة',tLate:x=>'تأخير '+x,tEarly:x=>'انصراف مبكر '+x,tShort:h=>`أقل من ${h} ساعات`,tEdit:'معدّل يدويًا',tToday:o=>`النهارده · اخرج ${o} عشان تكمّل اليوم`,tTodayNone:'النهارده · لسه مفيش بصمة',tMissOut:'نسيت بصمة الخروج',tMissIn:'نسيت بصمة الدخول',tNone:'مفيش بصمة · حدد نوع اليوم',tWfh:'من البيت · HR',tHr:'من سيستم HR',
+ tdUnk:n=>`فيه ${n} يوم عمل من غير أي بصمة: لو كنت شغال من البيت ارفع شيت الـ HR، أو حدد نوع اليوم (إجازة / مرضي / عطلة / مأمورية / غياب).`,
+ tLeave:'إجازة',tSick:'إجازة مرضية',tHol:'عطلة رسمية',tMission:'مأمورية',tAbsent:'غياب',tWkWork:'شغل في يوم إجازة',tLate:x=>'تأخير '+x,tEarly:x=>'انصراف مبكر '+x,tShort:h=>`أقل من ${h} ساعات`,tEdit:'معدّل يدويًا',tToday:o=>`النهارده · اخرج ${o} عشان تكمّل اليوم`,tTodayNone:'النهارده · لسه مفيش بصمة',tMissOut:'نسيت بصمة الخروج',tMissIn:'نسيت بصمة الدخول',tNone:'مفيش بصمة · حدد نوع اليوم',tWfh:'من البيت · HR',tHr:'من سيستم HR',
  inL:'دخول',outL:'خروج'},
 en:{dir:'ltr',other:'عربي',title:'Work hours calculator',
  days:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
  mon:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
- types:{auto:'Auto',work:'Work day',leave:'Leave',holiday:'Public holiday',mission:'Mission / full day',absent:'Absent'},
+ types:{auto:'Auto',work:'Work day',leave:'Leave',sick:'Sick leave',holiday:'Public holiday',mission:'Mission / full day',absent:'Absent'},
  cols:['Date','Day','In','Out','Hours','Diff','Running','Day type','Notes'],
  upload:'Add file (fingerprint or HR)',period:'Period',copy:'Copy summary',copied:'Copied ✓',copyFail:'Copy unavailable',
  chartH:'Daily difference from required hours',axNeg:'Short',axPos:'Extra',noDays:'No completed days in this period yet.',
- tblH:'Day by day',tblHint:'Edit the in or out time if you missed a punch, or change the day type (leave, public holiday, mission, absent). Edits are saved in this browser.',
+ tblH:'Day by day',tblHint:'Edit the in or out time if you missed a punch, or change the day type (leave, sick leave, public holiday, mission, absent). Edits are saved in this browser.',
  setH:'Settings and calculation rules',sStart:'Month starts on day',sReq:'Required hours per day',sMinIn:'Earliest counted check-in',sMaxIn:'Latest check-in (after = late)',sMinOut:'Earliest allowed check-out',sDup:'Merge duplicate punches within (min)',sCarry:'Carried-over balance (minutes, + or −)',sWk:'Weekly days off',reset:'Clear all manual edits for this period',
  rules1:'Files: upload the fingerprint machine export (dates month/day) and the HR system export (dates day/month) together. Each file type is detected from its headers and punches are merged; a punch in both files counts once. HR punches with source type "self" are marked as work from home, and rows with an invalid reason are skipped.',
  rules2:'Calculation: check-in = first punch of the day, check-out = last punch. Hours count from check-in or the earliest counted time, whichever is later. Checking in after the latest check-in time is late; leaving before the earliest check-out is an early leave. A day with a single punch is a missed punch and stays out of the balance until completed. A work day with no punches needs a day type. Work on a weekly day off counts entirely as overtime.',
@@ -204,10 +204,10 @@ en:{dir:'ltr',other:'عربي',title:'Work hours calculator',
  kBal:'Running balance (h:mm)',kWorked:n=>`Hours worked over ${n} completed days`,kNeed:'Required hours to date',kMiss:'Days with a missed punch',kUnk:'Work days with no punches',kLate:t=>`Late days (after ${t})`,kEarly:t=>`Early leaves (before ${t})`,kPer:n=>`Extra per day to clear the deficit over ${n} remaining days`,kNoPer:'No deficit to make up',kWfh:'Work-from-home days',
  tdToday:(i,o,req,c)=>`Today you checked in at ${i}: leave at ${o} to complete ${req} hours`+(c?`, or at ${c} to clear the whole deficit today.`:'.'),
  tdMiss:n=>`${n} day(s) have a missed punch and are not in the balance yet: fill in the time in the table below.`,
- tdUnk:n=>`${n} work day(s) have no punches at all: if you worked from home, upload the HR export; otherwise set the day type (leave / holiday / mission / absent).`,
- tLeave:'Leave',tHol:'Public holiday',tMission:'Mission',tAbsent:'Absent',tWkWork:'Worked on a day off',tLate:x=>'Late '+x,tEarly:x=>'Left early '+x,tShort:h=>`Under ${h} hours`,tEdit:'Edited',tToday:o=>`Today · leave at ${o} to complete the day`,tTodayNone:'Today · no punch yet',tMissOut:'Missed check-out',tMissIn:'Missed check-in',tNone:'No punches · set day type',tWfh:'From home · HR',tHr:'From HR system',
+ tdUnk:n=>`${n} work day(s) have no punches at all: if you worked from home, upload the HR export; otherwise set the day type (leave / sick / holiday / mission / absent).`,
+ tLeave:'Leave',tSick:'Sick leave',tHol:'Public holiday',tMission:'Mission',tAbsent:'Absent',tWkWork:'Worked on a day off',tLate:x=>'Late '+x,tEarly:x=>'Left early '+x,tShort:h=>`Under ${h} hours`,tEdit:'Edited',tToday:o=>`Today · leave at ${o} to complete the day`,tTodayNone:'Today · no punch yet',tMissOut:'Missed check-out',tMissIn:'Missed check-in',tNone:'No punches · set day type',tWfh:'From home · HR',tHr:'From HR system',
  inL:'In',outL:'Out'}};
-const TYPES=['auto','work','leave','holiday','mission','absent'];
+const TYPES=['auto','work','leave','sick','holiday','mission','absent'];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -283,7 +283,7 @@ function compute(){
     const inT=o.in??(p.length?hm(p[0]):''),outT=o.out??(p.length>1?hm(p[p.length-1]):'');
     const r={k,d:new Date(d),dow,inT,outT,p,o,tags:[],diff:null,worked:null,state:''};
     const isToday=+d===+today,future=d>today,i=toMin(inT),ou=toMin(outT);
-    if(type==='leave'||type==='holiday'){r.state='off';r.diff=0;r.tags.push(['',type==='leave'?L.tLeave:L.tHol])}
+    if(type==='leave'||type==='sick'||type==='holiday'){r.state='off';r.diff=0;r.tags.push(['',type==='leave'?L.tLeave:type==='sick'?L.tSick:L.tHol])}
     else if(type==='mission'){r.worked=req;r.diff=0;r.tags.push(['ok',L.tMission])}
     else if(type==='absent'){r.diff=-req;T.absent++;T.need+=req;r.tags.push(['bad',L.tAbsent])}
     else if(future){r.state='future';if(type==='work')T.remain++}
