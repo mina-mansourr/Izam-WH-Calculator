@@ -155,6 +155,7 @@ summary{cursor:pointer;font-weight:800;font-size:22px;min-height:44px}
   <label><span data-t="sMinOut"></span><input type="time" id="s_minOut"></label>
   <label><span data-t="sDup"></span><input type="number" id="s_dup" min="0"></label>
   <label><span data-t="sPerm"></span><input type="number" id="s_perm" min="0"></label>
+  <label><span data-t="sPermMax"></span><input type="number" id="s_permMax" min="0" step="0.25"></label>
   <label><span data-t="sForgot"></span><input type="number" id="s_forgot" min="0"></label>
   <div><span style="font-size:14px;color:var(--mute)" data-t="sWk"></span><div class="days" id="s_wk"></div></div>
 </div>
@@ -176,9 +177,9 @@ ar:{dir:'rtl',other:'English',title:'حاسبة ساعات العمل',
  upload:'إضافة ملف (بصمة أو HR)',period:'الفترة',copy:'نسخ الملخص',copied:'اتنسخ ✓',copyFail:'النسخ مش متاح',
  chartH:'الفرق اليومي عن الساعات المطلوبة',axNeg:'نقص',axPos:'زيادة',noDays:'لسه مفيش أيام مكتملة في الفترة دي.',
  tblH:'تفاصيل الأيام',tblHint:'عدّل وقت الدخول أو الخروج لو نسيت البصمة، أو غيّر نوع اليوم (إجازة، إجازة مرضية، عطلة رسمية، مأمورية، غياب). التعديلات بتتحفظ على المتصفح ده.',
- setH:'الإعدادات وقواعد الحساب',sStart:'بداية الشهر (يوم)',sReq:'ساعات العمل اليومية',sMinIn:'أول وقت يُحسب للدخول',sMaxIn:'آخر وقت دخول (بعده تأخير)',sMinOut:'أول وقت خروج مسموح',sDup:'تجاهل البصمة المكررة لو جت خلال كام دقيقة من اللي قبلها',sCarry:'رصيد الشهر اللي فات بالدقايق (اكتب − لو عليك، مثلًا −90)',sWk:'أيام الإجازة الأسبوعية',sPerm:'عدد الأذونات في الشهر (تأخير أو انصراف مبكر)',sForgot:'عدد مرات نسيان البصمة المسموحة في الشهر',reset:'مسح كل التعديلات اليدوية للفترة',
+ setH:'الإعدادات وقواعد الحساب',sStart:'بداية الشهر (يوم)',sReq:'ساعات العمل اليومية',sMinIn:'أول وقت يُحسب للدخول',sMaxIn:'آخر وقت دخول (بعده تأخير)',sMinOut:'أول وقت خروج مسموح',sDup:'تجاهل البصمة المكررة لو جت خلال كام دقيقة من اللي قبلها',sCarry:'رصيد الشهر اللي فات بالدقايق (اكتب − لو عليك، مثلًا −90)',sWk:'أيام الإجازة الأسبوعية',sPerm:'عدد الأذونات في الشهر (تأخير أو انصراف مبكر)',sForgot:'عدد مرات نسيان البصمة المسموحة في الشهر',sPermMax:'أقصى مدة للإذن الواحد (ساعة)',reset:'مسح كل التعديلات اليدوية للفترة',
  rules1:'الملفات: ارفع شيت جهاز البصمة (التاريخ شهر/يوم) وشيت سيستم الـ HR (التاريخ يوم/شهر) مع بعض. الصفحة بتعرف نوع كل ملف من عناوينه وبتدمج البصمات، والبصمة الموجودة في الملفين بتتحسب مرة واحدة. بصمات الـ HR من نوع self بتتعلّم "من البيت"، والسطور اللي فيها سبب رفض بتتشال.',
- rules2:'الحساب: الدخول = أول بصمة في اليوم والخروج = آخر بصمة. الساعات بتبدأ من وقت الدخول أو أول وقت مسموح أيهما أبعد. الدخول بعد آخر وقت دخول تأخير، والخروج قبل أول وقت خروج انصراف مبكر. يوم فيه بصمة واحدة = نسيان بصمة ومش بيدخل الرصيد لحد ما تكمّله. يوم عمل من غير بصمة لازم تحدد نوعه. الشغل في يوم الإجازة الأسبوعية كله وقت إضافي. الإذن: لما تختار "إذن" ليوم فيه تأخير أو انصراف مبكر، اليوم ما بيتخصمش منه وما بيتحسبش تأخير، وده لحد عدد الأذونات المسموح في الشهر. نسيان البصمة المسموح: بيتختار ليوم فيه بصمة واحدة بس، فيتحسب يوم كامل، لحد العدد المسموح في الشهر. اليوم اللي مفيهوش ولا بصمة ما ينفعش يتحسب نسيان بصمة.',
+ rules2:'الحساب: الدخول = أول بصمة في اليوم والخروج = آخر بصمة. الساعات بتبدأ من وقت الدخول أو أول وقت مسموح أيهما أبعد. الدخول بعد آخر وقت دخول تأخير، والخروج قبل أول وقت خروج انصراف مبكر. يوم فيه بصمة واحدة = نسيان بصمة ومش بيدخل الرصيد لحد ما تكمّله. يوم عمل من غير بصمة لازم تحدد نوعه. الشغل في يوم الإجازة الأسبوعية كله وقت إضافي. الإذن: لما تختار "إذن" ليوم فيه تأخير أو انصراف مبكر في حدود أقصى مدة للإذن، اليوم ما بيتحسبش تأخير ولا انصراف مبكر، بس الساعات الناقصة بتفضل في الرصيد ولازم تتعوّض خلال الشهر. ده لحد عدد الأذونات المسموح في الشهر، ولو الإذن أطول من المدة المسموحة ما بيتقبلش. نسيان البصمة المسموح: بيتختار ليوم فيه بصمة واحدة بس، فيتحسب يوم كامل، لحد العدد المسموح في الشهر. اليوم اللي مفيهوش ولا بصمة ما ينفعش يتحسب نسيان بصمة.',
  kFp:'بصمة',kHr:'HR',punches:'بصمة',noFiles:'مفيش ملفات · ارفع شيت البصمة أو شيت الـ HR',del:'حذف',
  hOwe:x=>`عليك ${x} ساعة محتاج تعوّضها`,hExtra:x=>`ليك ${x} ساعة زيادة`,hEven:'رصيدك متعادل',
  sub:(a,b,req,i1,i2,o,c)=>`فترة ${a} – ${b} · ${req} ساعات يوميًا · دخول مرن ${i1}–${i2} وخروج من ${o}`+(c?` · شامل رصيد مرحّل ${c}`:''),
@@ -186,7 +187,7 @@ ar:{dir:'rtl',other:'English',title:'حاسبة ساعات العمل',
  tdToday:(i,o,req,c)=>`النهارده دخلت ${i}: اخرج ${o} عشان تكمّل ${req} ساعات`+(c?`، أو ${c} لو عايز تعوّض العجز كله النهارده.`:'.'),
  tdMiss:n=>`فيه ${n} يوم ناقص بصمة ومش داخلين في الرصيد: كمّل الوقت في الجدول تحت.`,
  tdUnk:n=>`فيه ${n} يوم عمل من غير أي بصمة: لو كنت شغال من البيت ارفع شيت الـ HR، أو حدد نوع اليوم (إجازة / مرضي / عطلة / مأمورية / غياب).`,
- tWeekend:'إجازة أسبوعية',tPerm:(n,m)=>`إذن ${n} من ${m}`,tPermOver:m=>`تعدّى حد الأذونات (${m})`,tForgot:(n,m)=>`نسيان بصمة مسموح ${n} من ${m}`,tForgotOver:m=>`تعدّى حد نسيان البصمة (${m})`,tForgotBoth:'مينفعش: نسيان البصمة مسموح لبصمة واحدة بس في اليوم',kPerm:'الأذونات المستخدمة',kForgot:'نسيان البصمة المسموح',tdForgot:n=>`فاضلك ${n} مرة نسيان بصمة مسموحة: اختار "نسيت البصمة (مسموح)" لليوم الناقص بصمة عشان يتحسب يوم كامل.`,tLeave:'إجازة',tSick:'إجازة مرضية',tHol:'عطلة رسمية',tMission:'مأمورية',tAbsent:'غياب',tWkWork:'شغل في يوم إجازة',tLate:x=>'تأخير '+x,tEarly:x=>'انصراف مبكر '+x,tShort:h=>`أقل من ${h} ساعات`,tEdit:'معدّل يدويًا',tToday:o=>`النهارده · اخرج ${o} عشان تكمّل اليوم`,tTodayNone:'النهارده · لسه مفيش بصمة',tMissOut:'نسيت بصمة الخروج',tMissIn:'نسيت بصمة الدخول',tNone:'مفيش بصمة · حدد نوع اليوم',tWfh:'من البيت · HR',tHr:'من سيستم HR',
+ tWeekend:'إجازة أسبوعية',tPermLong:(h,x)=>`الإذن أطول من ${h} ساعة (${x})`,tComp:x=>`محتاج تعوّض ${x} خلال الشهر`,tPerm:(n,m)=>`إذن ${n} من ${m}`,tPermOver:m=>`تعدّى حد الأذونات (${m})`,tForgot:(n,m)=>`نسيان بصمة مسموح ${n} من ${m}`,tForgotOver:m=>`تعدّى حد نسيان البصمة (${m})`,tForgotBoth:'مينفعش: نسيان البصمة مسموح لبصمة واحدة بس في اليوم',kPerm:'الأذونات المستخدمة',kForgot:'نسيان البصمة المسموح',tdForgot:n=>`فاضلك ${n} مرة نسيان بصمة مسموحة: اختار "نسيت البصمة (مسموح)" لليوم الناقص بصمة عشان يتحسب يوم كامل.`,tLeave:'إجازة',tSick:'إجازة مرضية',tHol:'عطلة رسمية',tMission:'مأمورية',tAbsent:'غياب',tWkWork:'شغل في يوم إجازة',tLate:x=>'تأخير '+x,tEarly:x=>'انصراف مبكر '+x,tShort:h=>`أقل من ${h} ساعات`,tEdit:'معدّل يدويًا',tToday:o=>`النهارده · اخرج ${o} عشان تكمّل اليوم`,tTodayNone:'النهارده · لسه مفيش بصمة',tMissOut:'نسيت بصمة الخروج',tMissIn:'نسيت بصمة الدخول',tNone:'مفيش بصمة · حدد نوع اليوم',tWfh:'من البيت · HR',tHr:'من سيستم HR',
  inL:'دخول',outL:'خروج'},
 en:{dir:'ltr',other:'عربي',title:'Work hours calculator',
  days:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
@@ -196,9 +197,9 @@ en:{dir:'ltr',other:'عربي',title:'Work hours calculator',
  upload:'Add file (fingerprint or HR)',period:'Period',copy:'Copy summary',copied:'Copied ✓',copyFail:'Copy unavailable',
  chartH:'Daily difference from required hours',axNeg:'Short',axPos:'Extra',noDays:'No completed days in this period yet.',
  tblH:'Day by day',tblHint:'Edit the in or out time if you missed a punch, or change the day type (leave, sick leave, public holiday, mission, absent). Edits are saved in this browser.',
- setH:'Settings and calculation rules',sStart:'Month starts on day',sReq:'Required hours per day',sMinIn:'Earliest counted check-in',sMaxIn:'Latest check-in (after = late)',sMinOut:'Earliest allowed check-out',sDup:'Ignore a repeat punch within this many minutes',sCarry:'Last period balance in minutes (use − if you owe, e.g. −90)',sWk:'Weekly days off',sPerm:'Permissions per month (late or early)',sForgot:'Allowed missed punches per month',reset:'Clear all manual edits for this period',
+ setH:'Settings and calculation rules',sStart:'Month starts on day',sReq:'Required hours per day',sMinIn:'Earliest counted check-in',sMaxIn:'Latest check-in (after = late)',sMinOut:'Earliest allowed check-out',sDup:'Ignore a repeat punch within this many minutes',sCarry:'Last period balance in minutes (use − if you owe, e.g. −90)',sWk:'Weekly days off',sPerm:'Permissions per month (late or early)',sForgot:'Allowed missed punches per month',sPermMax:'Max length of one permission (hours)',reset:'Clear all manual edits for this period',
  rules1:'Files: upload the fingerprint machine export (dates month/day) and the HR system export (dates day/month) together. Each file type is detected from its headers and punches are merged; a punch in both files counts once. HR punches with source type "self" are marked as work from home, and rows with an invalid reason are skipped.',
- rules2:'Calculation: check-in = first punch of the day, check-out = last punch. Hours count from check-in or the earliest counted time, whichever is later. Checking in after the latest check-in time is late; leaving before the earliest check-out is an early leave. A day with a single punch is a missed punch and stays out of the balance until completed. A work day with no punches needs a day type. Work on a weekly day off counts entirely as overtime. Permission: setting a day with a late arrival or early leave to "Permission" removes its shortfall and late/early flag, up to the monthly permission limit. Allowed missed punch: set it on a day with only one punch and the day counts as a full day, up to the monthly limit. A day with no punches at all cannot use it.',
+ rules2:'Calculation: check-in = first punch of the day, check-out = last punch. Hours count from check-in or the earliest counted time, whichever is later. Checking in after the latest check-in time is late; leaving before the earliest check-out is an early leave. A day with a single punch is a missed punch and stays out of the balance until completed. A work day with no punches needs a day type. Work on a weekly day off counts entirely as overtime. Permission: setting a day with a late arrival or early leave within the max permission length to "Permission" removes its late/early flag, but the missing hours stay in the balance and must be made up within the period. Limited to the monthly permission count; a longer permission is not accepted. Allowed missed punch: set it on a day with only one punch and the day counts as a full day, up to the monthly limit. A day with no punches at all cannot use it.',
  kFp:'Fingerprint',kHr:'HR',punches:'punches',noFiles:'No files · upload the fingerprint or HR export',del:'Remove',
  hOwe:x=>`You owe ${x} hours`,hExtra:x=>`You have ${x} extra hours`,hEven:'Your balance is even',
  sub:(a,b,req,i1,i2,o,c)=>`Period ${a} – ${b} · ${req} hours a day · flexible check-in ${i1}–${i2}, check-out from ${o}`+(c?` · includes carried balance ${c}`:''),
@@ -206,7 +207,7 @@ en:{dir:'ltr',other:'عربي',title:'Work hours calculator',
  tdToday:(i,o,req,c)=>`Today you checked in at ${i}: leave at ${o} to complete ${req} hours`+(c?`, or at ${c} to clear the whole deficit today.`:'.'),
  tdMiss:n=>`${n} day(s) have a missed punch and are not in the balance yet: fill in the time in the table below.`,
  tdUnk:n=>`${n} work day(s) have no punches at all: if you worked from home, upload the HR export; otherwise set the day type (leave / sick / holiday / mission / absent).`,
- tWeekend:'Weekend off',tPerm:(n,m)=>`Permission ${n} of ${m}`,tPermOver:m=>`Over permission limit (${m})`,tForgot:(n,m)=>`Allowed missed punch ${n} of ${m}`,tForgotOver:m=>`Over missed-punch limit (${m})`,tForgotBoth:'Not allowed: only one missed punch per day',kPerm:'Permissions used',kForgot:'Allowed missed punches used',tdForgot:n=>`You have ${n} allowed missed punch(es) left: set the day to "Forgot punch (allowed)" to count it as a full day.`,tLeave:'Leave',tSick:'Sick leave',tHol:'Public holiday',tMission:'Mission',tAbsent:'Absent',tWkWork:'Worked on a day off',tLate:x=>'Late '+x,tEarly:x=>'Left early '+x,tShort:h=>`Under ${h} hours`,tEdit:'Edited',tToday:o=>`Today · leave at ${o} to complete the day`,tTodayNone:'Today · no punch yet',tMissOut:'Missed check-out',tMissIn:'Missed check-in',tNone:'No punches · set day type',tWfh:'From home · HR',tHr:'From HR system',
+ tWeekend:'Weekend off',tPermLong:(h,x)=>`Permission longer than ${h}h (${x})`,tComp:x=>`Make up ${x} this period`,tPerm:(n,m)=>`Permission ${n} of ${m}`,tPermOver:m=>`Over permission limit (${m})`,tForgot:(n,m)=>`Allowed missed punch ${n} of ${m}`,tForgotOver:m=>`Over missed-punch limit (${m})`,tForgotBoth:'Not allowed: only one missed punch per day',kPerm:'Permissions used',kForgot:'Allowed missed punches used',tdForgot:n=>`You have ${n} allowed missed punch(es) left: set the day to "Forgot punch (allowed)" to count it as a full day.`,tLeave:'Leave',tSick:'Sick leave',tHol:'Public holiday',tMission:'Mission',tAbsent:'Absent',tWkWork:'Worked on a day off',tLate:x=>'Late '+x,tEarly:x=>'Left early '+x,tShort:h=>`Under ${h} hours`,tEdit:'Edited',tToday:o=>`Today · leave at ${o} to complete the day`,tTodayNone:'Today · no punch yet',tMissOut:'Missed check-out',tMissIn:'Missed check-in',tNone:'No punches · set day type',tWfh:'From home · HR',tHr:'From HR system',
  inL:'In',outL:'Out'}};
 const TYPES=['auto','work','perm','forgot','leave','sick','holiday','mission','absent'];
 const $=s=>document.querySelector(s);
@@ -215,7 +216,7 @@ const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}
 
 let lang=LS.get('wh_lang','ar');if(!I[lang])lang='ar';
 let L=I[lang];
-let S=Object.assign({start:21,req:8,minIn:'08:00',maxIn:'10:00',minOut:'16:00',dup:5,carry:0,wk:[5,6],perm:2,forgot:2},LS.get('wh_settings',{}));
+let S=Object.assign({start:21,req:8,minIn:'08:00',maxIn:'10:00',minOut:'16:00',dup:5,carry:0,wk:[5,6],perm:2,permMax:2,forgot:2},LS.get('wh_settings',{}));
 let OV=LS.get('wh_overrides',{});
 let FILES=LS.get('wh_files',null);
 if(!FILES)FILES=[];
@@ -298,9 +299,12 @@ function compute(){
       const need=type==='weekend'?0:req;
       r.worked=ou-Math.max(i,minIn);r.diff=r.worked-need;T.worked+=r.worked;T.need+=need;T.days++;
       let pOk=false;
-      if(type==='perm'){T.perm++;pOk=T.perm<=S.perm;r.tags.push(pOk?['ok',L.tPerm(T.perm,S.perm)]:['bad',L.tPermOver(S.perm)])}
+      if(type==='perm'){T.perm++;const pm=Math.max(0,i-maxIn)+Math.max(0,minOut-ou);
+        if(T.perm>S.perm)r.tags.push(['bad',L.tPermOver(S.perm)]);
+        else if(pm>S.permMax*60)r.tags.push(['bad',L.tPermLong(S.permMax,fmt(pm))]);
+        else{pOk=true;r.tags.push(['ok',L.tPerm(T.perm,S.perm)])}}
       if(type==='weekend')r.tags.push(['ok',L.tWkWork]);
-      else if(pOk){if(r.diff<0)r.diff=0}
+      else if(pOk){if(r.diff<0)r.tags.push(['w',L.tComp(fmt(-r.diff))])}
       else{
         if(i>maxIn){r.tags.push(['bad',L.tLate(fmt(i-maxIn))]);T.late++}
         if(ou<minOut){r.tags.push(['bad',L.tEarly(fmt(minOut-ou))]);T.early++}
@@ -405,7 +409,7 @@ $('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writ
 $('#reset').addEventListener('click',()=>{compute().rows.forEach(r=>delete OV[r.k]);LS.set('wh_overrides',OV);render()});
 $('#lang').addEventListener('click',()=>{lang=lang==='ar'?'en':'ar';L=I[lang];LS.set('wh_lang',lang);staticText();load()});
 
-const F=['start','req','minIn','maxIn','minOut','dup','perm','forgot'];S.carry=0;
+const F=['start','req','minIn','maxIn','minOut','dup','perm','permMax','forgot'];S.carry=0;
 F.forEach(f=>{$('#s_'+f).value=S[f]});
 $('#settings').addEventListener('change',()=>{
   F.forEach(f=>{const v=$('#s_'+f).value;S[f]=/^(minIn|maxIn|minOut)$/.test(f)?v:(+v||0)});
